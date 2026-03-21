@@ -41,8 +41,16 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            
         ];
+    }
+    protected function addCastAttributesToArray(array $attributes, array $mutatedAttributes)
+    {
+        return [
+            'email_verified_at' => 'datetime',            
+            'password' => 'hashed',
+        ]
+
+    date_add()
     }
 }
